@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siege — Adaptive HTTP Load Tester</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="aurora"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"> siege</span>
+    <span class="brand-name">SIEGE</span>
+    <span class="brand-sub">adaptive load tester</span>
+  </div>
+  <div class="topbar-right">
+    <span id="status" class="status">ready</span>
+  </div>
+</header>
+
+<main>
+  <section class="card config-card">
+    <h2>Target</h2>
+    <div class="row">
+      <select id="method">
+        <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option><option>PATCH</option>
+      </select>
+      <input id="url" type="text" placeholder="https://example.com/api/health" />
+    </div>
+    <div class="row">
+      <label>VUs <input id="vus" type="number" value="20" min="1" max="500"></label>
+      <label>Duration (s) <input id="duration" type="number" value="10" min="1" max="300"></label>
+      <label>Timeout (ms) <input id="timeout" type="number" value="30000" min="1000"></label>
+    </div>
+    <div class="row">
+      <textarea id="headers" placeholder='{"Authorization":"Bearer ..."}' rows="2"></textarea>
+    </div>
+    <div class="row">
+      <textarea id="body" placeholder="request body (for POST/PUT)" rows="2"></textarea>
+    </div>
+    <div class="row">
+      <button id="runFixed" class="primary">Run fixed load</button>
+      <button id="runRamp" class="ghost">Run ramp (knee)</button>
+      <label class="opt"><input type="checkbox" id="coCorrect"> Show CO-corrected percentiles</label>
+    </div>
+    <div id="progress" class="progress"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Summary</h2>
+      <div class="stats" id="summary">
+        <div class="stat"><span class="k">RPS</span><span class="v" id="sRps">—</span></div>
+        <div class="stat"><span class="k">Total</span><span class="v" id="sTotal">—</span></div>
+        <div class="stat"><span class="k">Errors</span><span class="v" id="sErrors">—</span></div>
+        <div class="stat"><span class="k">Error rate</span><span class="v" id="sErrRate">—</span></div>
+        <div class="stat"><span class="k">p50</span><span class="v" id="sP50">—</span></div>
+        <div class="stat"><span class="k">p95</span><span class="v" id="sP95">—</span></div>
+        <div class="stat"><span class="k">p99</span><span class="v" id="sP99">—</span></div>
+        <div class="stat"><span class="k">p99.9</span><span class="v" id="sP999">—</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Latency distribution (ms)</h2>
+      <canvas id="histCanvas" width="420" height="220"></canvas>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Latency heatmap (time × latency)</h2>
+    <canvas id="heatCanvas" width="900" height="260"></canvas>
+    <div class="legend">
+      <span>low</span><div class="grad"></div><span>high</span>
+    </div>
+  </section>
+
+  <section class="card" id="rampSection" hidden>
+    <h2>Ramp — knee detection</h2>
+    <div id="kneeInfo" class="hint"></div>
+    <canvas id="rampCanvas" width="900" height="260"></canvas>
+  </section>
+
+  <section class="card">
+    <h2>Per-second buckets</h2>
+    <div id="buckets" class="buckets"></div>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
