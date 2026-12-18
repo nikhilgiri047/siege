@@ -1,9 +1,14 @@
-# Siege — Adaptive HTTP Load Tester
+# Siege
 
-Offline-first HTTP load tester with coordinated-omission-corrected percentiles,
-adaptive knee detection, and latency heatmaps. Zero runtime dependencies.
+Adaptive HTTP load tester.
 
-## Run
+One Node process. Zero runtime dependencies. Zero network calls.
+
+## What it does
+
+Offline-first HTTP load tester with coordinated-omission-corrected percentiles, adaptive knee detection, and latency heatmaps. Zero runtime dependencies.
+
+## Quick start
 
 ```bash
 npm install  # (no deps)
@@ -11,18 +16,18 @@ node src/cli.js serve --port 8050
 # open http://127.0.0.1:8050
 ```
 
-CLI one-shot:
-```bash
-node src/cli.js run --url http://localhost:3000/health --vus 20 --duration 10000
-```
+## Key features
 
-## Tests
-```bash
-npm test
-```
+- Coordinated-omission-corrected percentiles
+- Adaptive knee detection
+- Latency heatmaps
+- CLI one-shot mode
+- Light and dark themes, 360px layout, strict CSP
 
-## World-first capability
-Adaptive knee detection combined with coordinated-omission-corrected latency
-percentiles and a time×latency heatmap, all computed locally with no cloud.
-EOF
-echo written
+## Why it matters
+
+Most load testers report inflated percentiles because they ignore coordinated omission. Siege corrects for this and detects the knee where latency starts to degrade.
+
+## License
+
+MIT
